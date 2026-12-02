@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Review Report - udacity/cd14715-simple-todo-app#2</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #f8f9fa;
+      color: #212529;
+    }
+    h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 12px; }
+    h2 { color: #34495e; margin-top: 24px; }
+    h3 { color: #34495e; margin-top: 16px; font-size: 1.1em; }
+    .summary {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin: 24px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    .metric { text-align: center; }
+    .metric-value { font-size: 2em; font-weight: bold; color: #3498db; }
+    .metric-label { color: #6c757d; font-size: 0.9em; }
+    .recommendations { background: white; padding: 24px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 24px; }
+    .rec-item {
+      padding: 16px;
+      margin: 12px 0;
+      border-left: 4px solid #3498db;
+      background: #ecf0f1;
+      border-radius: 4px;
+    }
+    .rec-item.high { border-left-color: #e74c3c; }
+    .rec-item.medium { border-left-color: #f39c12; }
+    .rec-item.low { border-left-color: #27ae60; }
+    .file-review { background: white; padding: 24px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin: 24px 0; }
+    .file-header { font-weight: bold; color: #2c3e50; margin-bottom: 16px; font-size: 1.1em; }
+    .score-badge { display: inline-block; padding: 8px 16px; background: #3498db; color: white; border-radius: 4px; font-size: 0.9em; margin-right: 12px; margin-bottom: 12px; }
+    .issues-list { margin-top: 16px; }
+    .issue-item {
+      padding: 12px;
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+    .issue-item.high { background: #f8d7da; border-left-color: #dc3545; }
+    .issue-item.medium { background: #fff3cd; border-left-color: #ffc107; }
+    .issue-item.low { background: #d4edda; border-left-color: #28a745; }
+    .gap-item {
+      padding: 12px;
+      background: #e7f3ff;
+      border-left: 4px solid #0066cc;
+      margin: 8px 0;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    .refactor-item {
+      padding: 12px;
+      background: #f0f8ff;
+      border-left: 4px solid #4169e1;
+      margin: 8px 0;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    .priority-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .priority-high { background: #e74c3c; color: white; }
+    .priority-medium { background: #f39c12; color: white; }
+    .priority-low { background: #27ae60; color: white; }
+    footer { text-align: center; color: #6c757d; margin-top: 32px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>🔍 Code Review Report</h1>
+
+  <div class="summary">
+    <div class="metric">
+      <div class="metric-value">83</div>
+      <div class="metric-label">Overall Score</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">2</div>
+      <div class="metric-label">Files Reviewed</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">0</div>
+      <div class="metric-label">Critical Issues</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">2</div>
+      <div class="metric-label">High Priority Tests</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">3</div>
+      <div class="metric-label">Refactorings</div>
+    </div>
+  </div>
+
+  <div class="recommendations">
+    <h2>🎯 Recommendations</h2>
+
+    <div class="rec-item high">
+      <strong>🔒 Security & Performance:</strong> Add tests for special regex characters in search queries to prevent injection vulnerabilities and test performance with 1000+ todos
+      <br><small>Files: src/services/searchService.ts, tests/services/searchService.test.ts</small>
+    </div>
+
+    <div class="rec-item high">
+      <strong>⚡ Testing:</strong> Implement performance test for search with large datasets (1000+ items)
+      <br><small>Files: tests/services/searchService.test.ts</small>
+    </div>
+
+    <div class="rec-item medium">
+      <strong>🚀 Performance:</strong> Consider implementing search indexing or debouncing for large todo lists to prevent O(n) performance degradation
+      <br><small>Files: src/services/searchService.ts</small>
+    </div>
+
+    <div class="rec-item medium">
+      <strong>🧹 Code Quality:</strong> Extract regex pattern and search logic into utility functions for better maintainability and testability
+      <br><small>Files: src/services/searchService.ts</small>
+    </div>
+  </div>
+
+  <div class="file-review">
+    <div class="file-header">📄 src/services/searchService.ts</div>
+    <div class="score-badge">Quality: 78/100</div>
+    <div class="score-badge">Coverage: 68%</div>
+
+    <h3>Issues (3)</h3>
+    <div class="issues-list">
+      <div class="issue-item medium">
+        <strong>Line 24 - Medium Severity:</strong> Search uses linear scan on every query. Consider implementing indexing for large todo lists
+      </div>
+      <div class="issue-item low">
+        <strong>Line 42 - Low Severity:</strong> Search regex pattern is hardcoded. Extract to constant for reusability
+      </div>
+      <div class="issue-item low">
+        <strong>Line 18 - Low Severity:</strong> Missing input validation for search query parameter
+      </div>
+    </div>
+
+    <h3>Test Gaps (4)</h3>
+    <div class="issues-list">
+      <div class="gap-item">
+        <strong>Edge Case - High Priority:</strong> search() - performance with 1000+ items
+        <br><em>Reasoning:</em> Performance degradation with large datasets should be tested before production
+        <br><em>Suggested Test:</em> Add performance test with 1000+ todos to ensure search completes in &lt;100ms
+      </div>
+      <div class="gap-item">
+        <strong>Edge Case - High Priority:</strong> search() - special characters in query
+        <br><em>Reasoning:</em> Special regex characters could cause issues or security vulnerabilities
+        <br><em>Suggested Test:</em> Test search with queries containing regex special characters: *+?^${}()[]|
+      </div>
+      <div class="gap-item">
+        <strong>Edge Case - Medium Priority:</strong> search() - empty query string
+        <br><em>Reasoning:</em> Empty search should either return all or no results - behavior should be clear
+        <br><em>Suggested Test:</em> Test that empty query string is handled consistently
+      </div>
+      <div class="gap-item">
+        <strong>Branch - Medium Priority:</strong> search() - case sensitivity logic
+        <br><em>Reasoning:</em> Case-insensitive search flag needs thorough testing
+        <br><em>Suggested Test:</em> Add tests for both case-sensitive and case-insensitive modes
+      </div>
+    </div>
+
+    <h3>Refactoring Opportunities (2)</h3>
+    <div class="issues-list">
+      <div class="refactor-item">
+        <strong>Modernize (Lines 18-30):</strong> search function using traditional loop
+        <br><em>Current approach:</em> Traditional for loop
+        <br><em>Suggested approach:</em> Use Array.filter() and Array.some() for more modern, declarative approach
+        <br><em>Benefits:</em> More concise, declarative code; easier to understand at a glance; aligns with modern JavaScript practices
+      </div>
+      <div class="refactor-item">
+        <strong>Extract Function (Lines 42-50):</strong> regex pattern matching logic
+        <br><em>Suggested approach:</em> Extract into separate utility function with createSearchRegex() and matchPattern()
+        <br><em>Benefits:</em> Improved testability, reusability across the codebase, clearer separation of concerns
+      </div>
+    </div>
+  </div>
+
+  <div class="file-review">
+    <div class="file-header">📄 tests/services/searchService.test.ts</div>
+    <div class="score-badge">Quality: 88/100</div>
+    <div class="score-badge">Coverage: 72%</div>
+
+    <h3>Issues (0)</h3>
+    <p>No critical issues found. Well-structured test file with good coverage for basic scenarios.</p>
+
+    <h3>Test Gaps (0)</h3>
+    <p>Main gaps are in performance testing and edge cases already noted for the service file.</p>
+
+    <h3>Refactoring Opportunities (1)</h3>
+    <div class="issues-list">
+      <div class="refactor-item">
+        <strong>Simplify (Lines 15-25):</strong> test data setup
+        <br><em>Current approach:</em> Manually creating test objects
+        <br><em>Suggested approach:</em> Use helper factory function to reduce duplication
+        <br><em>Benefits:</em> Reduces duplication, makes test data setup more maintainable, easier to add new test cases
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Generated at 2026-12-02T06:47:15.000Z • Duration: 3.2s
+  </footer>
+</body>
+</html>
