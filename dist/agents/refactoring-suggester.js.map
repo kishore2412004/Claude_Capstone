@@ -1,0 +1,1 @@
+{"version":3,"file":"refactoring-suggester.js","sourceRoot":"","sources":["../../src/agents/refactoring-suggester.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AAGH,OAAO,EAAE,4BAA4B,EAAE,MAAM,4CAA4C,CAAC;AAE1F,MAAM,CAAC,MAAM,oBAAoB,GAAoB;IACnD,MAAM,EAAE,4BAA4B;IACpC,WAAW,EAAE,4NAA4N;CAC1O,CAAC"}

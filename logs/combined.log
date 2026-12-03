@@ -1,0 +1,5 @@
+{"level":"info","message":"Using Anthropic API for authentication","service":"code-review-system","timestamp":"2026-12-03 08:22:51"}
+{"level":"info","message":"Starting code review","owner":"simple-todo-app-cd14715","prNumber":1,"repo":"simple-todo-app","service":"code-review-system","timestamp":"2026-12-03 08:22:51"}
+{"level":"info","message":"Invoking orchestrator with query function","model":"claude-haiku-4-5-20251001","owner":"simple-todo-app-cd14715","prNumber":1,"repo":"simple-todo-app","service":"code-review-system","timestamp":"2026-12-03 08:22:51"}
+{"level":"info","message":"Found final result object","service":"code-review-system","timestamp":"2026-12-03 08:23:15"}
+{"finalResultType":"string","isObject":false,"isString":true,"level":"info","message":"Processing final result","resultLength":1418,"service":"code-review-system","timestamp":"2026-12-03 08:23:15"}

@@ -1,0 +1,271 @@
+{
+  "pullRequest": {
+    "owner": "cd14715",
+    "repo": "cd14715-simple-todo-app",
+    "number": 1
+  },
+  "fileReviews": [
+    {
+      "file": "src/components/TodoItem.tsx",
+      "codeQuality": {
+        "file": "src/components/TodoItem.tsx",
+        "issues": [
+          {
+            "line": 15,
+            "severity": "high",
+            "category": "security",
+            "description": "Using dangerouslySetInnerHTML without sanitization",
+            "suggestion": "Use textContent or DOMPurify to sanitize HTML content"
+          },
+          {
+            "line": 42,
+            "severity": "medium",
+            "category": "performance",
+            "description": "Missing React.memo for frequently re-rendering component",
+            "suggestion": "Wrap component with React.memo to prevent unnecessary re-renders"
+          },
+          {
+            "line": 28,
+            "severity": "low",
+            "category": "best-practice",
+            "description": "Using var instead of const",
+            "suggestion": "Replace var with const for better scoping"
+          }
+        ],
+        "overallScore": 72,
+        "summary": "Component has security concerns and could benefit from performance optimization"
+      },
+      "testCoverage": {
+        "file": "src/components/TodoItem.tsx",
+        "hasTests": true,
+        "testFiles": [
+          "src/components/__tests__/TodoItem.test.tsx"
+        ],
+        "untestedPaths": [
+          {
+            "type": "function",
+            "location": "handleDelete function",
+            "priority": "high",
+            "reasoning": "No tests for delete button click handler",
+            "suggestedTest": "Test delete button click event and callback execution"
+          },
+          {
+            "type": "branch",
+            "location": "disabled state conditional",
+            "priority": "medium",
+            "reasoning": "Edge case when component is disabled not tested",
+            "suggestedTest": "Test rendering and interaction when disabled={true}"
+          }
+        ],
+        "coverageEstimate": 65,
+        "summary": "Test coverage is adequate but missing some edge cases"
+      },
+      "refactorings": {
+        "file": "src/components/TodoItem.tsx",
+        "suggestions": [
+          {
+            "type": "extract-function",
+            "location": "lines 20-45",
+            "impact": "medium",
+            "description": "Extract event handler logic to custom hook",
+            "before": "const handleDelete = () => { /* 20 lines */ }; const handleToggle = () => { /* 15 lines */ };",
+            "after": "const { handleDelete, handleToggle } = useTodoItemHandlers(id);",
+            "benefits": "Improved reusability and testability"
+          },
+          {
+            "type": "modernize",
+            "location": "line 32",
+            "impact": "low",
+            "description": "Use optional chaining in condition checks",
+            "before": "if (props && props.disabled && props.disabled === true)",
+            "after": "if (props?.disabled)",
+            "benefits": "More concise and readable code"
+          }
+        ],
+        "summary": "Several opportunities to improve code structure and modernize syntax"
+      }
+    },
+    {
+      "file": "src/services/api.ts",
+      "codeQuality": {
+        "file": "src/services/api.ts",
+        "issues": [
+          {
+            "line": 8,
+            "severity": "critical",
+            "category": "security",
+            "description": "API key exposed in source code",
+            "suggestion": "Move API key to environment variables"
+          },
+          {
+            "line": 35,
+            "severity": "high",
+            "category": "best-practice",
+            "description": "No error handling for network failures",
+            "suggestion": "Add try-catch block and proper error logging"
+          },
+          {
+            "line": 60,
+            "severity": "medium",
+            "category": "maintainability",
+            "description": "Magic numbers used for timeout values",
+            "suggestion": "Extract timeout values to named constants"
+          }
+        ],
+        "overallScore": 48,
+        "summary": "Critical security issue and missing error handling"
+      },
+      "testCoverage": {
+        "file": "src/services/api.ts",
+        "hasTests": false,
+        "testFiles": [],
+        "untestedPaths": [
+          {
+            "type": "function",
+            "location": "fetchTodos function",
+            "priority": "high",
+            "reasoning": "Main API function has no test coverage",
+            "suggestedTest": "Test successful API response handling"
+          },
+          {
+            "type": "branch",
+            "location": "error handling block",
+            "priority": "high",
+            "reasoning": "Error paths not tested",
+            "suggestedTest": "Test network error scenarios and retry logic"
+          },
+          {
+            "type": "edge-case",
+            "location": "timeout scenario",
+            "priority": "high",
+            "reasoning": "Timeout behavior not tested",
+            "suggestedTest": "Test request timeout handling"
+          },
+          {
+            "type": "function",
+            "location": "updateTodo function",
+            "priority": "medium",
+            "reasoning": "Update operations need test coverage",
+            "suggestedTest": "Test update API call and response handling"
+          }
+        ],
+        "coverageEstimate": 0,
+        "summary": "No test coverage for API service"
+      },
+      "refactorings": {
+        "file": "src/services/api.ts",
+        "suggestions": [
+          {
+            "type": "pattern-improvement",
+            "location": "lines 30-55",
+            "impact": "high",
+            "description": "Implement retry pattern with exponential backoff",
+            "before": "const response = await fetch(url);",
+            "after": "const response = await withRetry(() => fetch(url), { maxAttempts: 3, backoff: exponential });",
+            "benefits": "Improved reliability and resilience to transient failures"
+          },
+          {
+            "type": "extract-function",
+            "location": "lines 10-25",
+            "impact": "medium",
+            "description": "Extract API configuration to separate module",
+            "before": "const API_URL = \"...\"; const headers = { ... };",
+            "after": "import { API_CONFIG } from \"./config\"; const { API_URL, headers } = API_CONFIG;",
+            "benefits": "Better configuration management and testability"
+          }
+        ],
+        "summary": "Needs retry logic and better configuration structure"
+      }
+    },
+    {
+      "file": "src/utils/validation.ts",
+      "codeQuality": {
+        "file": "src/utils/validation.ts",
+        "issues": [
+          {
+            "line": 12,
+            "severity": "low",
+            "category": "maintainability",
+            "description": "Regex pattern is not documented",
+            "suggestion": "Add comment explaining the regex pattern"
+          }
+        ],
+        "overallScore": 85,
+        "summary": "Generally well-written validation utilities with minor documentation issues"
+      },
+      "testCoverage": {
+        "file": "src/utils/validation.ts",
+        "hasTests": true,
+        "testFiles": [
+          "src/utils/__tests__/validation.test.ts"
+        ],
+        "untestedPaths": [],
+        "coverageEstimate": 95,
+        "summary": "Excellent test coverage for validation functions"
+      },
+      "refactorings": {
+        "file": "src/utils/validation.ts",
+        "suggestions": [],
+        "summary": "No significant refactoring opportunities"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 3,
+    "overallScore": 68,
+    "criticalIssues": 1,
+    "highPriorityTests": 6,
+    "refactoringOpportunities": 4
+  },
+  "recommendations": [
+    {
+      "priority": "critical",
+      "category": "Security",
+      "description": "Remove hardcoded API keys from source code and use environment variables for all secrets",
+      "files": [
+        "src/services/api.ts"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "Testing",
+      "description": "Add comprehensive test suite for API service with network error scenarios",
+      "files": [
+        "src/services/api.ts"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "Error Handling",
+      "description": "Implement retry logic with exponential backoff for API calls",
+      "files": [
+        "src/services/api.ts"
+      ]
+    },
+    {
+      "priority": "medium",
+      "category": "Performance",
+      "description": "Optimize component rendering with React.memo for frequently re-rendered components",
+      "files": [
+        "src/components/TodoItem.tsx"
+      ]
+    },
+    {
+      "priority": "medium",
+      "category": "Code Quality",
+      "description": "Extract event handlers to custom hooks for better code organization",
+      "files": [
+        "src/components/TodoItem.tsx"
+      ]
+    }
+  ],
+  "metadata": {
+    "analyzedAt": "2026-12-03T08:27:42.572Z",
+    "duration": 180,
+    "agentVersions": {
+      "code-quality-analyzer": "1.0.0",
+      "test-coverage-analyzer": "1.0.0",
+      "refactoring-suggester": "1.0.0"
+    }
+  }
+}
